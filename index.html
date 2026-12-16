@@ -52,7 +52,7 @@ h2{font:30px Georgia;margin:0 0 10px}
 <h1>Beth David Book Club</h1>
 <p>Join us for good books and lively conversation.</p>
 <div class="book-row">
-<p class="book"><a href="https://us.macmillan.com/books/9781250790774/thelatecomer/" target="_blank" rel="noopener noreferrer"><strong>The Latecomer</strong></a> explores how <strong>inherited secrets, wealth, and contrasting personalities shape the fragile bonds of a complicated family</strong>.</p>
+<p class="book"><a href="https://us.macmillan.com/books/9781250790774/thelatecomer/" target="_blank" rel="noopener noreferrer"><strong>“The Latecomer”</strong></a> explores how <strong>inherited secrets, wealth, and contrasting personalities shape the fragile bonds of a complicated family</strong>.</p>
 <a href="https://www.amazon.com/Latecomer-Jean-Hanff-Korelitz/dp/1250790794" target="_blank" rel="noopener noreferrer">Amazon Purchase Link</a>
 </div>
 <section aria-label="Registration">
@@ -60,8 +60,8 @@ h2{font:30px Georgia;margin:0 0 10px}
 <label>Name *<input name="name" autocomplete="name" maxlength="120" required pattern=".*\S.*"></label>
 <label>Email *<input name="email" type="email" autocomplete="email" maxlength="254" required pattern=".+@.+\..+" title="Enter a complete email address, such as reader@example.org"></label>
 <label>Phone *<input name="phone" type="tel" autocomplete="tel" maxlength="40" required pattern=".*\S.*"></label>
-<label>Notes <small>(Suggested future books, etc.)</small><textarea name="notes" rows="3" maxlength="2000"></textarea></label>
-<button>Join the book club</button>
+<label>Notes <small>(Suggest any future books, etc.)</small><textarea name="notes" rows="3" maxlength="2000"></textarea></label>
+<button>Submit</button>
 <p id="error" role="alert"></p>
 </form>
 <div hidden tabindex="-1" id="thanks"><h2>You're registered!</h2><p>Thank you for joining the Beth David Book Club.</p></div>
@@ -95,7 +95,7 @@ form.addEventListener('submit', async event => {
   } catch {
     error.textContent = 'We couldn’t confirm your registration. Please check your connection and try again.';
     button.disabled = false;
-    button.textContent = 'Join the book club';
+    button.textContent = 'Submit';
   }
 });
 </script>
