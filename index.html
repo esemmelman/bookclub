@@ -13,6 +13,7 @@ p{margin:0;color:#52645a}
 .title-row{display:grid;align-items:center;gap:8px;margin-top:8px;position:relative}
 .title-row h1{margin:0}
 .meeting{white-space:nowrap}
+.title-row a,.meeting{justify-self:center;width:200px;text-align:left}
 @media (min-width:600px){
   .title-row{grid-template-columns:1fr max-content;gap:12px 18px}
   .title-row a{grid-area:1/2}
@@ -21,9 +22,9 @@ p{margin:0;color:#52645a}
 @media (min-width:860px){
   .title-row{grid-template-columns:100%;gap:12px}
   .title-row h1{font-size:48px}
-  .title-row a,.meeting{position:absolute;left:calc(50% + clamp(220px,26vw,310px));width:200px;grid-column:1}
-  .title-row a{grid-row:1}
-  .meeting{grid-row:2}
+  .title-row a,.meeting{position:absolute;left:calc(50% + min(328px,30vw,50vw - 210px));grid-column:1/2;top:50%;transform:translateY(-50%)}
+  .title-row a{grid-row:1/2}
+  .meeting{grid-row:2/3}
 }
 .book{margin-top:18px;line-height:1.55;text-wrap:balance}
 a{color:#185849;text-underline-offset:3px}
