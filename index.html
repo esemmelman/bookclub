@@ -22,6 +22,8 @@ label{display:block;font-size:15px;font-weight:600;margin-bottom:18px}
 small{font-weight:400;color:#65736b;margin-left:5px;font-size:13px}
 input,textarea,button{display:block;width:100%;font:400 16px/1.4 system-ui;border-radius:9px;padding:12px 14px}
 input,textarea{margin-top:6px;border:1px solid #bcc8bf;color:#18382e;background:white}
+label:has(input){display:grid;grid-template-columns:4.5em minmax(0,1fr);gap:10px;align-items:center}
+input{margin-top:0;padding:8px 10px;min-width:0}
 textarea{resize:vertical;min-height:90px}
 :focus-visible{outline:3px solid #c48739;outline-offset:2px}
 button{background:#195346;color:white;border:none;cursor:pointer;font-weight:600;padding:14px}
