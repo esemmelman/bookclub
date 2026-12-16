@@ -10,13 +10,20 @@ body{margin:0;background:#f6f3e9;color:#193e35;font:16px/1.45 system-ui,sans-ser
 main{width:min(100% - 32px,640px);margin:clamp(22px,5vh,64px) auto;text-align:center}
 h1{font:normal clamp(32px,7vw,48px)/1.1 Georgia,serif;letter-spacing:-.04em;margin:8px 0 12px}
 p{margin:0;color:#52645a}
-.title-row{position:relative;display:flex;align-items:center;justify-content:center;gap:8px 22px;flex-wrap:wrap;margin:8px 0 12px}
+.title-row{display:grid;align-items:center;gap:8px;margin-top:8px;position:relative}
 .title-row h1{margin:0}
-@media (min-width:860px){
-  .title-row a{position:absolute;left:calc(50% + clamp(240px,30vw,328px));white-space:nowrap}
-}
-@media (min-width:570px) and (max-width:859px){
+.meeting{white-space:nowrap}
+@media (min-width:600px){
+  .title-row{grid-template-columns:1fr max-content;gap:12px 18px}
+  .title-row a{grid-area:1/2}
   .title-row h1{font-size:clamp(32px,5.5vw,42px)}
+}
+@media (min-width:860px){
+  .title-row{grid-template-columns:100%;gap:12px}
+  .title-row h1{font-size:48px}
+  .title-row a,.meeting{position:absolute;left:calc(50% + clamp(220px,26vw,310px));width:200px;grid-column:1}
+  .title-row a{grid-row:1}
+  .meeting{grid-row:2}
 }
 .book{margin-top:18px;line-height:1.55;text-wrap:balance}
 a{color:#185849;text-underline-offset:3px}
@@ -57,9 +64,10 @@ h2{font:30px Georgia;margin:36px 0 10px}
 </svg>
 <div class="title-row">
 <h1>Beth David Book Club</h1>
-<a href="https://www.amazon.com/Latecomer-Jean-Hanff-Korelitz/dp/1250790794" target="_blank" rel="noopener noreferrer">Amazon Purchase Link</a>
-</div>
 <p>Join us for good books and lively conversation.</p>
+<a href="https://www.amazon.com/Latecomer-Jean-Hanff-Korelitz/dp/1250790794" target="_blank" rel="noopener noreferrer">Amazon Purchase Link</a>
+<span class="meeting">January 20th @ 7pm - 8pm</span>
+</div>
 <p class="book"><a href="https://us.macmillan.com/books/9781250790774/thelatecomer/" target="_blank" rel="noopener noreferrer"><strong>“The Latecomer”</strong></a> explores how <strong>inherited secrets, wealth, and contrasting personalities shape the fragile bonds of a complicated family</strong>.</p>
 <div hidden tabindex="-1" id="thanks"><h2>You’re registered!</h2><p>Thank you for joining the Beth David Book Club.</p></div>
 <section aria-label="Registration">
