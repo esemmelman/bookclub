@@ -20,3 +20,5 @@ assert.equal(sent.length,1);
 assert.equal(sent[0].to,'reader@example.invalid');
 assert.match(sent[0].body,/The Latecomer/);
 assert.deepEqual(states,['sent','sent','duplicate']);
+assert.ok(sent[0].body.includes('Our selection this month is'));
+assert.ok(sent[0].body.includes('We look forward to you being part of the group!'));

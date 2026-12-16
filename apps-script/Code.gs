@@ -41,7 +41,7 @@ function sendConfirmations() {
       MailApp.sendEmail({
         to:email, name:'Beth David Book Club',
         subject:'Your Beth David Book Club registration is confirmed',
-        body:'Thank you for joining the Beth David Book Club! Your registration is confirmed.\n\nOur selection is “The Latecomer” by Jean Hanff Korelitz.\n\nWe look forward to reading and discussing it with you!\n\nBeth David Book Club'
+        body:'Thank you for joining the Beth David Book Club! Your registration is confirmed.\n\nOur selection this month is “The Latecomer” by Jean Hanff Korelitz.\n\nWe look forward to you being part of the group!\n\nBeth David Book Club'
       });
       store.setProperty(key,JSON.stringify({id:row.id,time:Date.now()}));
       queue({action:'sent',id:row.id});
