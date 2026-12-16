@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beth David Book Club Registration</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f3e9;color:#193e35;font:16px/1.45 system-ui,sans-serif}
+main{width:min(100% - 32px,540px);margin:clamp(22px,5vh,64px) auto;text-align:center}
+h1{font:normal clamp(32px,7vw,48px)/1.1 Georgia,serif;letter-spacing:-.04em;margin:8px 0 12px}
+p{margin:0;color:#52645a}
+section{margin-top:26px;text-align:left;background:#fffefa;padding:clamp(20px,5vw,34px);border:1px solid #deded0;border-radius:20px;box-shadow:0 12px 35px #4235190a}
+label{display:block;font-size:15px;font-weight:600;margin-bottom:18px}
+small{font-weight:400;color:#65736b;margin-left:5px;font-size:13px}
+input,textarea,button{display:block;width:100%;font:400 16px/1.4 system-ui;border-radius:9px;padding:12px 14px}
+input,textarea{margin-top:6px;border:1px solid #bcc8bf;color:#18382e;background:white}
+textarea{resize:vertical;min-height:90px}
+:focus-visible{outline:3px solid #c48739;outline-offset:2px}
+button{background:#195346;color:white;border:none;cursor:pointer;font-weight:600;padding:14px}
+button:hover{background:#103d33}
+button:disabled{opacity:.7;cursor:wait}
+#error:not(:empty){color:#962f22;margin-top:12px}
+h2{font:30px Georgia;margin:0 0 10px}
+</style>
+</head>
+<body>
+<main>
+<svg aria-hidden="true" width="166" height="102" viewBox="0 0 166 102" stroke="#21493e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+<ellipse cx="82" cy="94" rx="76" ry="5" fill="#dedfcb" stroke="none"/>
+<path d="M122 75Q125 38 151 20M132 50L151 40M139 35L137 15" fill="none"/>
+<path fill="#88a380" d="M142 31Q143 13 161 9Q161 25 142 31M137 26Q120 17 130 4Q140 12 137 26M132 49Q145 32 161 39Q150 53 132 49M126 63Q145 51 151 60Q139 71 126 63"/>
+<path fill="#d7794f" d="M132 74H31Q14 84 31 94H132Q126 84 132 74Z"/>
+<path fill="#fff3d7" d="M131 78H42Q34 84 42 90H131Q128 84 131 78"/>
+<path fill="#487562" d="M38 55H138Q153 65 138 74H38Q44 64 38 55Z"/>
+<path fill="#fff3d7" d="M39 59H125Q132 65 125 70H39Q42 65 39 59"/>
+<path fill="#e8ad47" d="M103 63V82L96 77L89 82V63Z"/>
+<path fill="#eab65a" d="M118 38H23Q9 46 23 55H118Q113 46 118 38Z"/>
+<path fill="#fff3d7" d="M117 42H35Q29 46 35 51H117Q115 46 117 42"/>
+<path fill="none" stroke-width="4" d="M89 14Q111 10 101 24Q97 29 87 28"/>
+<path fill="#d77a53" d="M48 10H93Q93 32 82 38H60Q48 34 48 10Z"/>
+<ellipse cx="70.5" cy="10" rx="22.5" ry="4" fill="#fff3d7"/>
+<path stroke="#fff3d7" d="M65 25H77M71 19V31M67 21L75 29M75 21L67 29"/>
+</svg>
+<h1>Beth David Book Club</h1>
+<p>Join us for good books and lively conversation.</p>
+<section aria-label="Registration">
+<form>
+<label>Name<input name="name" autocomplete="name" maxlength="120" required pattern=".*\S.*"></label>
+<label>Email<input name="email" type="email" autocomplete="email" maxlength="254" required pattern=".+@.+\..+" title="Enter a complete email address, such as reader@example.org"></label>
+<label>Phone <small>Optional</small><input name="phone" type="tel" autocomplete="tel" maxlength="40"></label>
+<label>Notes <small>Optional</small><textarea name="notes" rows="3" maxlength="2000"></textarea></label>
+<button>Join the book club</button>
+<p id="error" role="alert"></p>
+</form>
+<div hidden tabindex="-1" id="thanks"><h2>You're registered!</h2><p>Thank you for joining the Beth David Book Club.</p></div>
+</section>
+</main>
+<script>
+const form = document.querySelector('form');
+const button = form.querySelector('button');
+const error = document.querySelector('#error');
+const thanks = document.querySelector('#thanks');
+form.addEventListener('submit', async event => {
+  event.preventDefault();
+  if (button.disabled) return;
+  button.disabled = true;
+  button.textContent = 'Registering…';
+  error.textContent = '';
+  const data = {};
+  for (const [field, value] of new FormData(form)) data[field] = value.trim() || null;
+  try {
+    const response = await fetch('https://fgomaujsdblpzxhnnqrg.supabase.co/rest/v1/bookclub_registrations', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json', apikey: 'sb_publishable_JOUqLZDnfGu_yCa6k6FVDQ_AYwpr72i'},
+      body: JSON.stringify(data),
+      signal: AbortSignal.timeout(20000)
+    });
+    if (!response.ok) throw new Error();
+    form.reset();
+    form.hidden = true;
+    thanks.hidden = false;
+    thanks.focus();
+  } catch {
+    error.textContent = 'We couldn’t confirm your registration. Please check your connection and try again.';
+    button.disabled = false;
+    button.textContent = 'Join the book club';
+  }
+});
+</script>
+</body>
+</html>
