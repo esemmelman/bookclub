@@ -48,4 +48,3 @@ function sendConfirmations() {
     }
   } finally { lock.releaseLock(); }
 }
-

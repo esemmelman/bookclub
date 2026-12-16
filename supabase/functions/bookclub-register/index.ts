@@ -24,4 +24,3 @@ Deno.serve(async request => {
   } else return deny();
   return new Response(null,{status:503});
 });
-
