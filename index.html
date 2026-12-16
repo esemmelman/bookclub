@@ -7,14 +7,18 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f6f3e9;color:#193e35;font:16px/1.45 system-ui,sans-serif}
-main{width:min(100% - 32px,540px);margin:clamp(22px,5vh,64px) auto;text-align:center}
+main{width:min(100% - 32px,640px);margin:clamp(22px,5vh,64px) auto;text-align:center}
 h1{font:normal clamp(32px,7vw,48px)/1.1 Georgia,serif;letter-spacing:-.04em;margin:8px 0 12px}
 p{margin:0;color:#52645a}
-.book-row{position:relative;margin-top:18px;line-height:1.55}
-.book{margin-bottom:10px}
-@media (min-width:960px){
-  .book-row > a{position:absolute;top:0;left:calc(100% + clamp(20px, 50vw - 460px, 48px));white-space:nowrap}
+.title-row{position:relative;display:flex;align-items:center;justify-content:center;gap:8px 22px;flex-wrap:wrap;margin:8px 0 12px}
+.title-row h1{margin:0}
+@media (min-width:860px){
+  .title-row a{position:absolute;left:calc(50% + clamp(240px,30vw,328px));white-space:nowrap}
 }
+@media (min-width:570px) and (max-width:859px){
+  .title-row h1{font-size:clamp(32px,5.5vw,42px)}
+}
+.book{margin-top:18px;line-height:1.55;text-wrap:balance}
 a{color:#185849;text-underline-offset:3px}
 a:hover{color:#8f4127}
 section{margin-top:26px;text-align:left;background:#fffefa;padding:clamp(20px,5vw,34px);border:1px solid #deded0;border-radius:20px;box-shadow:0 12px 35px #4235190a}
@@ -51,17 +55,17 @@ h2{font:30px Georgia;margin:0 0 10px}
 <ellipse cx="70.5" cy="10" rx="22.5" ry="4" fill="#fff3d7"/>
 <path stroke="#fff3d7" d="M65 25H77M71 19V31M67 21L75 29M75 21L67 29"/>
 </svg>
+<div class="title-row">
 <h1>Beth David Book Club</h1>
-<p>Join us for good books and lively conversation.</p>
-<div class="book-row">
-<p class="book"><a href="https://us.macmillan.com/books/9781250790774/thelatecomer/" target="_blank" rel="noopener noreferrer"><strong>“The Latecomer”</strong></a> explores how <strong>inherited secrets, wealth, and contrasting personalities shape the fragile bonds of a complicated family</strong>.</p>
 <a href="https://www.amazon.com/Latecomer-Jean-Hanff-Korelitz/dp/1250790794" target="_blank" rel="noopener noreferrer">Amazon Purchase Link</a>
 </div>
+<p>Join us for good books and lively conversation.</p>
+<p class="book"><a href="https://us.macmillan.com/books/9781250790774/thelatecomer/" target="_blank" rel="noopener noreferrer"><strong>“The Latecomer”</strong></a> explores how <strong>inherited secrets, wealth, and contrasting personalities shape the fragile bonds of a complicated family</strong>.</p>
 <section aria-label="Registration">
 <form>
-<label>Name *<input name="name" autocomplete="name" maxlength="120" required pattern=".*\S.*"></label>
-<label>Email *<input name="email" type="email" autocomplete="email" maxlength="254" required pattern=".+@.+\..+" title="Enter a complete email address, such as reader@example.org"></label>
-<label>Phone *<input name="phone" type="tel" autocomplete="tel" maxlength="40" required pattern=".*\S.*"></label>
+<label>* Name<input name="name" autocomplete="name" maxlength="120" required pattern=".*\S.*"></label>
+<label>* Email<input name="email" type="email" autocomplete="email" maxlength="254" required pattern=".+@.+\..+" title="Enter a complete email address, such as reader@example.org"></label>
+<label>* Phone<input name="phone" type="tel" autocomplete="tel" maxlength="40" required pattern=".*\S.*"></label>
 <label>Notes <small>(Suggest any future books, etc.)</small><textarea name="notes" rows="3" maxlength="2000"></textarea></label>
 <button>Submit</button>
 <p id="error" role="alert"></p>
