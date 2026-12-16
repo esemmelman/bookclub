@@ -34,7 +34,7 @@ button{background:#195346;color:white;border:none;cursor:pointer;font-weight:600
 button:hover{background:#103d33}
 button:disabled{opacity:.7;cursor:wait}
 #error:not(:empty){color:#962f22;margin-top:12px}
-h2{font:30px Georgia;margin:0 0 10px}
+h2{font:30px Georgia;margin:18px 0 10px}
 </style>
 </head>
 <body>
@@ -61,6 +61,7 @@ h2{font:30px Georgia;margin:0 0 10px}
 </div>
 <p>Join us for good books and lively conversation.</p>
 <p class="book"><a href="https://us.macmillan.com/books/9781250790774/thelatecomer/" target="_blank" rel="noopener noreferrer"><strong>“The Latecomer”</strong></a> explores how <strong>inherited secrets, wealth, and contrasting personalities shape the fragile bonds of a complicated family</strong>.</p>
+<div hidden tabindex="-1" id="thanks"><h2>You’re registered!</h2><p>Thank you for joining the Beth David Book Club.</p></div>
 <section aria-label="Registration">
 <form>
 <label>* Name<input name="name" autocomplete="name" maxlength="120" required pattern=".*\S.*"></label>
@@ -70,7 +71,6 @@ h2{font:30px Georgia;margin:0 0 10px}
 <button>Submit</button>
 <p id="error" role="alert"></p>
 </form>
-<div hidden tabindex="-1" id="thanks"><h2>You're registered!</h2><p>Thank you for joining the Beth David Book Club.</p></div>
 </section>
 </main>
 <script>
@@ -95,7 +95,8 @@ form.addEventListener('submit', async event => {
     });
     if (!response.ok) throw new Error();
     form.reset();
-    form.hidden = true;
+    document.querySelector('.book').hidden = true;
+    form.closest('section').hidden = true;
     thanks.hidden = false;
     thanks.focus();
   } catch {
